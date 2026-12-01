@@ -82,7 +82,7 @@ Completing the active cycle is how the Done column gets cleared. `complete_cycle
 2. Archives every card in the Done column and empties it.
 3. Starts the next cycle straight away, with the same length, named "Unnamed cycle".
 
-There is no separate tool for clearing Done. Before you complete a cycle, tell the user how many done cards will be archived and wait for a clear yes. Afterwards, offer to rename the new cycle with `rename_cycle`.
+There is no separate tool for clearing Done. Before you complete a cycle, tell the user how many done cards will be archived and wait for a clear yes. Afterwards, offer to rename the new cycle with `update_cycle`.
 
 ### Starting a cycle
 
@@ -100,7 +100,7 @@ There is no separate tool for clearing Done. Before you complete a cycle, tell t
 ### Example requests
 
 - "Wrap up this sprint" – `get_board_layout` to count done cards, confirm with the user, then `complete_cycle`.
-- "Call the new cycle Launch week" – `rename_cycle`.
+- "Call the new cycle Launch week" – `update_cycle`.
 - "What did we finish last cycle?" – `list_cycles`, then `get_cycle` or `list_tasks` with ARCHIVED.
 - "Start a two-week cycle" – `start_cycle` with an end date two weeks out, once no cycle is active.
 
@@ -185,7 +185,7 @@ The same update, easy to scan:
 - "Update the board with what we did this week" – `read_tasks`, then edit, move or comment on the cards that changed.
 - "Show me cards 12 to 15" – `get_tasks` with the four numbers.
 - "Clean up this card" – `get_task`, then rewrite the first block as one plain sentence, turn steps into checkboxes, and move long notes into an attachment or a comment. Confirm before deleting the user's own text.
-- "Give this to Sam and make it urgent" – `list_collaborators`, `assign_task`, then `update_task_priority`.
+- "Give this to Sam and make it urgent" – `list_collaborators`, then `update_task` with `assigneeID` and `priority: "URGENT"`.
 - "Ask Jane to review it" – `add_task_comment` mentioning @Jane's display name.
 
 ## Attachments
@@ -242,12 +242,12 @@ Every card carries a category, even while it sits on the main status board. So a
 - Keep names to one to three words.
 - Give each category a colour from the Kanbanq palette and a Phosphor icon that fits its theme. Vary them so the columns are easy to tell apart.
 - If you leave colour and icon out, well-known names get preset looks. "Frontend", for example, gets a browser icon. Other names get a random palette colour.
-- `rename_category` changes the title, colour, icon or description. Only pass what should change.
+- `update_category` changes the title, colour, icon or description. Only pass what should change.
 
 ### Recategorising cards
 
-- On a card in a status column, `set_task_category` only changes the label.
-- On a card in a category column (the "tasks for later" board), `set_task_category` also moves it to the new category's column, because there the category is where it sits. Tell the user it will move.
+- On a card in a status column, `update_task` with `categoryID` only changes the label.
+- On a card in a category column (the "tasks for later" board), `update_task` with `categoryID` also moves it to the new category's column, because there the category is where it sits. Tell the user it will move.
 - Moving a card into a category column with `move_task` also sets its category.
 
 ### Deleting categories
@@ -261,8 +261,8 @@ Every card carries a category, even while it sits on the main status board. So a
 ### Example requests
 
 - "Set up categories for design, bugs and marketing" – `create_category` three times, with distinct colours and icons.
-- "Make the Bug Fix column red with a bug icon" – `rename_category` with a red palette colour and the Bug icon.
-- "Tag the In Progress login card as marketing" – `set_task_category`. It stays in In Progress and only its label changes.
+- "Make the Bug Fix column red with a bug icon" – `update_category` with a red palette colour and the Bug icon.
+- "Tag the In Progress login card as marketing" – `update_task` with `categoryID`. It stays in In Progress and only its label changes.
 - "We don't need the Ideas category any more": ask where its cards go, confirm, then `delete_category` with `moveTasksTo`.
 
 ## Backgrounds
@@ -310,7 +310,7 @@ Dark or light mode and the category colour toggle are saved on each device in th
 
 Workspace owners add an agent and choose its responsible person in Share project. The owner copies the key once into the agent's MCP client. Use `get_project_brief` for the board and its conventions, and `list_my_work` with the assigned project ID for cards and mentions. Task comments appear under the agent's own name. Owners can rotate or revoke the key from Share project.
 
-With Edit tasks access, an agent can create and edit cards, move them, hand them off or complete them. Choose destinations without `humanOnly: true`. If the brief says `requireMoveNote: true`, include a short reason when changing columns with `move_task` or `complete_task`. `hand_off_task` always takes a note.
+With Edit tasks access, an agent can create and edit cards, move them, hand them off or complete them (by moving to the Done column). Choose destinations without `humanOnly: true`. If the brief says `requireMoveNote: true`, include a short reason when changing columns with `move_task`. `hand_off_task` always takes a note.
 
 ### Invites
 
@@ -352,9 +352,7 @@ The connector cannot change workspace settings.
 ### Your profile
 
 - `get_my_profile` returns the signed-in user's name, email and avatar.
-- `set_my_name` changes a person's display name. By default it changes every workspace, including ones joined later. It can also change just one workspace.
-- `set_my_avatar` sets their own profile picture from a link or base64 image. JPEG, PNG and WebP up to 5 MB are accepted.
-- `remove_my_avatar` goes back to the default avatar. A Google or similar sign-in photo may come back at their next sign-in.
+- `update_my_profile` updates the signed-in user's display name (across all workspaces by default, or one workspace) and/or profile picture (`avatar`: `{ url }` or `{ data, mimeType }` for JPEG/PNG/WebP up to 5 MB, or `null` to reset to the default avatar). A Google or similar sign-in photo may come back at their next sign-in.
 - Nobody can change another person's name, avatar or a workspace icon through the connector.
 
 ### Example requests
@@ -365,8 +363,8 @@ The connector cannot change workspace settings.
 - "Let them all in": `list_invites`, confirm the names, then `approve_invite` for each.
 - "Cancel the invite to sam@example.com": `list_invites`, confirm, then `revoke_invite` with its `inv_` ID.
 - "Remove Sam from the workspace": `list_members`, confirm, then `remove_member`.
-- "Call yourself Release Bot": `set_my_name`.
-- "Use this photo as my avatar": `set_my_avatar`.
+- "Call yourself Release Bot": `update_my_profile` with `name`.
+- "Use this photo as my avatar": `update_my_profile` with `avatar`.
 
 #### Workspace agent connections
 

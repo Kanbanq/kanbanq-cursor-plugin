@@ -1,7 +1,7 @@
 {
   "name": "kanbanq",
   "description": "Plan, move and discuss the cards on your Kanbanq boards from Cursor.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": { "name": "Kanbanq Sp. z o.o.", "email": "dev@kanbanq.app" },
   "homepage": "https://www.kanbanq.app/docs/ai-connections",
   "repository": "https://github.com/Kanbanq/kanbanq-cursor-plugin",
