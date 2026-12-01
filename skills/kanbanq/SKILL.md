@@ -91,7 +91,8 @@ There is no separate tool for clearing Done. Before you complete a cycle, tell t
 ### History and summaries
 
 - `list_cycles` lists active and completed cycles with their dates.
-- `get_cycle` shows a cycle's dates, its board snapshots and, for completed cycles, its summaries.
+- `get_cycle` on the active cycle shows how much of the board is done: cards in Done against every card on the board, split by category and by person, and the day the cycle is on. It gives no end date, because a cycle can be completed at any time.
+- `get_cycle` on a completed cycle shows what it finished: the counts, the overall summary, and each category with its own summary and the cards it closed.
 - Summaries are written by the Kanbanq app when someone opens the completed cycle there. Straight after completing a cycle through the connector they are empty. If the cycle was still "Unnamed cycle", the app gives it a generated title at that point too.
 - When the assistant is off for the Space, there are no summaries and no generated title.
 - Archived cards stay readable. Use `list_tasks` with status ARCHIVED, or ALL.
