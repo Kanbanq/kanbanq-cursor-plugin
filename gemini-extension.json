@@ -1,0 +1,13 @@
+{
+  "name": "kanbanq",
+  "version": "1.0.0",
+  "description": "Plan, move and discuss the cards on your Kanbanq boards, run cycles and coordinate with your team.",
+  "mcpServers": {
+    "kanbanq": {
+      "httpUrl": "https://mcp.kanbanq.app/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
