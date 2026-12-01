@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "kanbanq": {
+      "serverUrl": "https://mcp.kanbanq.app/mcp"
+    }
+  }
+}

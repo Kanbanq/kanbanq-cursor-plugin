@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "kanbanq",
+  "displayName": "Kanbanq",
+  "version": "1.0.0",
+  "description": "Plan, move and discuss the cards on your Kanbanq boards, run cycles and coordinate with your team.",
+  "logo": "assets/antigravity-logo.svg",
+  "suggestedPrompts": [
+    "What's on my plate across my Kanbanq boards today?",
+    "Show me the board layout and active cycle for my current project",
+    "Create a card in Bug Fix with steps to reproduce and verify"
+  ],
+  "author": {
+    "name": "Kanbanq Sp. z o.o.",
+    "email": "dev@kanbanq.app",
+    "url": "https://www.kanbanq.app"
+  },
+  "homepage": "https://www.kanbanq.app/docs/ai-connections",
+  "repository": "https://github.com/Kanbanq/kanbanq-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "kanbanq",
+    "kanban",
+    "project-management",
+    "tasks",
+    "boards",
+    "game-development",
+    "sprints",
+    "mcp"
+  ]
+}
