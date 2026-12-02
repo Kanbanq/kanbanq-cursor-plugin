@@ -115,6 +115,8 @@ On projects with card numbers, use the number shown on the card, such as `002` o
 - Keep titles short and actionable – verb plus noun, such as "Design login page". Eight words at most.
 - The title says what the work is. Dates, times, channels, @handles, links and IDs go in the card's first text block, not the title. A scheduled post is "Post the engine switch announcement", with "LinkedIn, Mon 30 Nov, 10:00" in the body, not "LinkedIn Mon 30 Nov 10:00: Switching engines...". If a handle has to be in the title, put it at the end.
 - Ask which column if the user didn't say. Use a status column for work starting now and a category column for later. See the **boards** topic.
+- Creating multiple cards at once? Use `create_tasks` (up to 25 cards in one atomic call) instead of calling `create_task` in a loop — it is faster, preserves exact order, and avoids board contention.
+- Bulk card operations: use `move_tasks`, `update_tasks`, and `delete_tasks` (up to 25 cards each in one atomic transaction), `add_content_blocks` (up to 25 checklist/text blocks on one card), and `add_task_attachments` (up to 15 image/file uploads across cards, with optional `asCover: true`) instead of looping single-card calls.
 - Creating a card straight in Done completes it immediately.
 - If the user asks for a title-only card, leave the body empty.
 
@@ -243,6 +245,7 @@ Every card carries a category, even while it sits on the main status board. So a
 - Give each category a colour from the Kanbanq palette and a Phosphor icon that fits its theme. Vary them so the columns are easy to tell apart.
 - If you leave colour and icon out, well-known names get preset looks. "Frontend", for example, gets a browser icon. Other names get a random palette colour.
 - `update_category` changes the title, colour, icon or description. Only pass what should change.
+- Creating multiple categories? Pass `categories` (and optional `statuses`) directly to `create_project` when setting up a new board, or use `create_categories` (up to 15 in one call) on an existing board instead of calling `create_category` repeatedly.
 
 ### Recategorising cards
 
